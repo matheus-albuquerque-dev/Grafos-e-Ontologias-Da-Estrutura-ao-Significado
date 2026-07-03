@@ -1,0 +1,293 @@
+{
+  "ontologia": {
+    "classes": {
+      "Fonte_de_Recursos": {
+        "subclasses": [
+          "Usina_de_Energia",
+          "Reservatorio_de_Agua"
+        ],
+        "atributos": [
+          "energia_disponivel",
+          "agua_disponivel"
+        ]
+      },
+      "Data_Center": {
+        "subclasses": [],
+        "atributos": [
+          "demanda_energia",
+          "demanda_agua"
+        ]
+      },
+      "Regiao": {
+        "subclasses": [],
+        "atributos": [
+          "status_critico"
+        ]
+      }
+    },
+    "relacoes": [
+      {
+        "sujeito": "Recurso",
+        "predicado": "abastece",
+        "objeto": "Data_Center"
+      },
+      {
+        "sujeito": "Data_Center",
+        "predicado": "localizado_em",
+        "objeto": "Regiao"
+      },
+      {
+        "sujeito": "Data_Center",
+        "predicado": "comunica_com",
+        "objeto": "Data_Center"
+      }
+    ]
+  },
+  "grafo": {
+    "vertices": {
+        "DC1": {
+          "classe": "Data_Center",
+          "regiao": "Regiao_DC1",
+          "demanda_energia": 60,
+          "demanda_agua": 120
+        },
+        "DC2": {
+          "classe": "Data_Center",
+          "regiao": "Regiao_DC2",
+          "demanda_energia": 80,
+          "demanda_agua": 160
+        },
+        "DC3": {
+          "classe": "Data_Center",
+          "regiao": "Regiao_DC3",
+          "demanda_energia": 50,
+          "demanda_agua": 100
+        },
+        "Fonte1": {
+          "classe": "Fonte_de_Recursos",
+          "subclasse": "Usina_de_Energia",
+          "regiao": "Regiao_DC1",
+          "energia_disponivel": 59
+        },
+        "Fonte2": {
+          "classe": "Fonte_de_Recursos",
+          "subclasse": "Reservatorio_de_Agua",
+          "regiao": "Regiao_DC1",
+          "agua_disponivel": 119
+        },
+        "Fonte3": {
+          "classe": "Fonte_de_Recursos",
+          "subclasse": "Usina_de_Energia",
+          "regiao": "Regiao_DC2",
+          "energia_disponivel": 200
+        },
+        "Fonte4": {
+          "classe": "Fonte_de_Recursos",
+          "subclasse": "Reservatorio_de_Agua",
+          "regiao": "Regiao_DC2",
+          "agua_disponivel": 250
+        },
+        "Fonte5": {
+          "classe": "Fonte_de_Recursos",
+          "subclasse": "Usina_de_Energia",
+          "regiao": "Regiao_DC3",
+          "energia_disponivel": 180
+        },
+        "Fonte6": {
+          "classe": "Fonte_de_Recursos",
+          "subclasse": "Reservatorio_de_Agua",
+          "regiao": "Regiao_DC3",
+          "agua_disponivel": 220
+        },
+        "DC4": {
+          "classe": "Data_Center",
+          "regiao": "Regiao_DC4",
+          "demanda_energia": 95,
+          "demanda_agua": 200
+        },
+        "DC5": {
+          "classe": "Data_Center",
+          "regiao": "Regiao_DC5",
+          "demanda_energia": 70,
+          "demanda_agua": 150
+        },
+        "DC6": {
+          "classe": "Data_Center",
+          "regiao": "Regiao_DC6",
+          "demanda_energia": 110,
+          "demanda_agua": 250
+        },
+        "Fonte7": {
+          "classe": "Fonte_de_Recursos",
+          "subclasse": "Usina_de_Energia",
+          "regiao": "Regiao_DC4",
+          "energia_disponivel": 120
+        },
+        "Fonte8": {
+          "classe": "Fonte_de_Recursos",
+          "subclasse": "Reservatorio_de_Agua",
+          "regiao": "Regiao_DC4",
+          "agua_disponivel": 180
+        },
+        "Fonte9": {
+          "classe": "Fonte_de_Recursos",
+          "subclasse": "Usina_de_Energia",
+          "regiao": "Regiao_DC5",
+          "energia_disponivel": 68
+        },
+        "Fonte10": {
+          "classe": "Fonte_de_Recursos",
+          "subclasse": "Reservatorio_de_Agua",
+          "regiao": "Regiao_DC5",
+          "agua_disponivel": 420
+        },
+        "Fonte11": {
+          "classe": "Fonte_de_Recursos",
+          "subclasse": "Usina_de_Energia",
+          "regiao": "Regiao_DC6",
+          "energia_disponivel": 140
+        },
+        "Fonte12": {
+          "classe": "Fonte_de_Recursos",
+          "subclasse": "Reservatorio_de_Agua",
+          "regiao": "Regiao_DC6",
+          "agua_disponivel": 280
+        }
+      },
+    "arestas": [
+      {
+        "origem": "Fonte1",
+        "destino": "DC1",
+        "peso": 3,
+        "tipo": "abastece"
+      },
+      {
+        "origem": "Fonte2",
+        "destino": "DC1",
+        "peso": 2,
+        "tipo": "abastece"
+      },
+      {
+        "origem": "Fonte3",
+        "destino": "DC2",
+        "peso": 1,
+        "tipo": "abastece"
+      },
+      {
+        "origem": "Fonte4",
+        "destino": "DC2",
+        "peso": 3,
+        "tipo": "abastece"
+      },
+      {
+        "origem": "Fonte5",
+        "destino": "DC3",
+        "peso": 2,
+        "tipo": "abastece"
+      },
+      {
+        "origem": "Fonte6",
+        "destino": "DC3",
+        "peso": 4,
+        "tipo": "abastece"
+      },
+      {
+        "origem": "Fonte7",
+        "destino": "DC4",
+        "peso": 6,
+        "tipo": "abastece"
+      },
+      {
+        "origem": "Fonte8",
+        "destino": "DC4",
+        "peso": 5,
+        "tipo": "abastece"
+      },
+      {
+        "origem": "Fonte9",
+        "destino": "DC5",
+        "peso": 1,
+        "tipo": "abastece"
+      },
+      {
+        "origem": "Fonte10",
+        "destino": "DC5",
+        "peso": 1,
+        "tipo": "abastece"
+      },
+      {
+        "origem": "Fonte11",
+        "destino": "DC6",
+        "peso": 5,
+        "tipo": "abastece"
+      },
+      {
+        "origem": "Fonte12",
+        "destino": "DC6",
+        "peso": 2,
+        "tipo": "abastece"
+      },
+
+      {
+        "origem": "DC1",
+        "destino": "DC2",
+        "peso": 4,
+        "tipo": "comunica_com"
+      },
+      {
+        "origem": "DC1",
+        "destino": "DC4",
+        "peso": 2,
+        "tipo": "comunica_com"
+      },
+      {
+        "origem": "DC2",
+        "destino": "DC3",
+        "peso": 3,
+        "tipo": "comunica_com"
+      },
+      {
+        "origem": "DC2",
+        "destino": "DC4",
+        "peso": 5,
+        "tipo": "comunica_com"
+      },
+      {
+        "origem": "DC2",
+        "destino": "DC5",
+        "peso": 7,
+        "tipo": "comunica_com"
+      },
+      {
+        "origem": "DC3",
+        "destino": "DC5",
+        "peso": 4,
+        "tipo": "comunica_com"
+      },
+      {
+        "origem": "DC3",
+        "destino": "DC6",
+        "peso": 6,
+        "tipo": "comunica_com"
+      },
+      {
+        "origem": "DC4",
+        "destino": "DC5",
+        "peso": 1,
+        "tipo": "comunica_com"
+      },
+      {
+        "origem": "DC4",
+        "destino": "DC6",
+        "peso": 8,
+        "tipo": "comunica_com"
+      },
+      {
+        "origem": "DC5",
+        "destino": "DC6",
+        "peso": 3,
+        "tipo": "comunica_com"
+      }
+    ]
+  }
+}
