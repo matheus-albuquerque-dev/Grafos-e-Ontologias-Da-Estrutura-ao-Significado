@@ -505,9 +505,6 @@ with aba3:
     st.table(pd.DataFrame(tabela))
 
     st.markdown("---")
-    st.subheader("2. Mudança de decisão")
-
-    st.markdown("---")
     st.subheader("2. Mudança de decisão (Antes × Depois da Ontologia)")
 
     dcs = sorted([n for n in G_metricas.nodes() if n.startswith("DC")])
