@@ -48,9 +48,6 @@ graus = dict(G_metricas.degree())
 
 grau_medio = sum(graus.values()) / G_metricas.number_of_nodes()
 
-graus_dcs = dict(DC.degree())
-grau_medio_dcs = sum(graus_dcs.values()) / DC.number_of_nodes()
-
 centralidade = nx.betweenness_centrality(G_metricas)
 
 hub = max(centralidade, key=centralidade.get)
@@ -104,6 +101,9 @@ DC = G_metricas.subgraph([
     "DC5",
     "DC6"
 ])
+
+graus_dcs = dict(DC.degree())
+grau_medio_dcs = sum(graus_dcs.values()) / DC.number_of_nodes()
 
 ciclos = encontrar_todos_ciclos(DC)
 
@@ -233,12 +233,12 @@ with aba0:
         )
 
         st.metric(
-            "Grau Médio do Grafo (+Fontes)",
+            "Grau Médio (Infraestrutura Total)",
             f"{grau_medio:.2f}"
         )
 
         st.metric(
-            "Grau Médio do Grafo (-Fontes)",
+            "Grau Médio (somente Rede de Dados)",
             f"{grau_medio_dcs:.2f}"
         )
         
