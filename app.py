@@ -48,6 +48,9 @@ graus = dict(G_metricas.degree())
 
 grau_medio = sum(graus.values()) / G_metricas.number_of_nodes()
 
+graus_dcs = dict(DC.degree())
+grau_medio_dcs = sum(graus_dcs.values()) / DC.number_of_nodes()
+
 centralidade = nx.betweenness_centrality(G_metricas)
 
 hub = max(centralidade, key=centralidade.get)
@@ -230,10 +233,15 @@ with aba0:
         )
 
         st.metric(
-            "Grau Médio do Grafo",
+            "Grau Médio do Grafo (+Fontes)",
             f"{grau_medio:.2f}"
         )
 
+        st.metric(
+            "Grau Médio do Grafo (-Fontes)",
+            f"{grau_medio_dcs:.2f}"
+        )
+        
         st.metric(
             "Hub (Betweenness, vértice com mais conexões)",
             hub
